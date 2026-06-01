@@ -56,7 +56,7 @@ renderizarProductos(personajes);
 
 // agregar un nuevo personaje desde el formulario
 formAgregar.addEventListener('submit', function(evento) {
-    evento.preventDefault(); // Evitamos que la pagina se recargue al enviar
+    evento.preventDefault(); 
 
     const nuevoPersonaje = {
         id: Date.now(),         nombre: inputNombre.value.trim(),
