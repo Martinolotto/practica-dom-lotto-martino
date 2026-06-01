@@ -25,3 +25,31 @@ const personajes = [
     imagen: "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/5-abraxas.jpg" 
   },
 ];
+
+//boton eliminar
+const formAgregar = document.getElementById('form-agregar');
+const inputNombre = document.getElementById('nombre');
+const inputImagen = document.getElementById('imagen');
+const contenedorCards = document.getElementById('contenedor-cards');
+
+function renderizarProductos(lista) {
+    contenedorCards.innerHTML = '';
+
+    lista.forEach(function(personaje) {
+        const { id, nombre, imagen } = personaje;
+
+        const cardHTML = `
+            <div class="col">
+                <div class="card h-100 shadow-sm card-heroe">
+                    <img src="${imagen}" class="card-img-top" alt="${nombre}" style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">${nombre}</h5>
+                        <button class="btn btn-danger btn-sm w-100 mt-2 btn-eliminar" data-id="${id}">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        contenedorCards.innerHTML += cardHTML;
+    });
+}
+renderizarProductos(personajes);
