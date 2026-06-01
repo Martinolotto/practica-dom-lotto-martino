@@ -25,3 +25,32 @@ const personajes = [
     imagen: "https://cdn.jsdelivr.net/gh/akabab/superhero-api@0.3.0/api/images/md/5-abraxas.jpg" 
   },
 ];
+
+const contenedorCards = document.getElementById('contenedor-cards');
+const inputFiltro = document.getElementById('input-filtro');
+const btnFiltro = document.getElementById('btn-filtro');
+
+function renderizarProductos(lista) {
+   
+    contenedorCards.innerHTML = '';
+
+    
+    lista.forEach(function(personaje) {
+      
+        const { nombre, imagen } = personaje;
+
+        const cardHTML = `
+            <div class="col">
+                <div class="card h-100 shadow-sm card-heroe">
+                    <img src="${imagen}" class="card-img-top" alt="${nombre}" style="height: 250px; object-fit: cover;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">${nombre}</h5>
+                    </div>
+                </div>
+            </div>
+        `;
+        contenedorCards.innerHTML += cardHTML;
+    });
+}
+
+renderizarProductos(personajes);
