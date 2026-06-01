@@ -53,3 +53,42 @@ function renderizarProductos(lista) {
     });
 }
 renderizarProductos(personajes);
+
+// agregar un nuevo personaje desde el formulario
+formAgregar.addEventListener('submit', function(evento) {
+    evento.preventDefault(); // Evitamos que la pagina se recargue al enviar
+
+    const nuevoPersonaje = {
+        id: Date.now(),         nombre: inputNombre.value.trim(),
+        imagen: inputImagen.value.trim()
+    };
+
+    personajes.push(nuevoPersonaje);
+
+   
+    renderizarProductos(personajes);
+
+    formAgregar.reset();
+});
+
+// eliminar un personaje 
+contenedorCards.addEventListener('click', function(evento) {
+   
+    if (evento.target.classList.contains('btn-eliminar')) {
+        
+        const idEliminar = parseInt(evento.target.getAttribute('data-id'));
+
+        
+        const indice = personajes.findIndex(function(p) {
+            return p.id === idEliminar;
+        });
+
+        
+        if (indice !== -1) {
+            personajes.splice(indice, 1);
+            
+        
+            renderizarProductos(personajes);
+        }
+    }
+});
