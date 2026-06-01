@@ -67,3 +67,5 @@ function filtrarPersonajes() {
 
 btnFiltro.addEventListener('click', filtrarPersonajes);
 
+
+
