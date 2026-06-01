@@ -16,23 +16,45 @@
 
   <body>
     <nav class="navbar navbar-dark bg-dark mb-4">
-        <div class="container-fluid">
-            <span class="navbar-brand mb-0 h1">Galeria de superheroes</span>
-        </div>
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Galeria de superheroes</span>
+      </div>
     </nav>
     <div class="container">
-        <div class="row">
-            
-            <div class="col-md-4 mb-4" id="seccion-formulario">
+      <div class="row">
+        <div class="col-md-4 mb-4" id="seccion-formulario">
+          <div class="col-md-4 mb-4" id="seccion-formulario">
+            <div class="card p-3 shadow-sm">
+              <h5 class="mb-3">Agregar Personaje</h5>
+              <form id="form-agregar">
+                <div class="mb-3">
+                  <label for="nombre" class="form-label"
+                    >Nombre del Personaje</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="nombre"
+                    required
+                  />
                 </div>
-                
-
-            <div class="col-md-8" id="seccion-catalogo">
+                <div class="mb-3">
+                  <label for="imagen" class="form-label"
+                    >URL de la Imagen</label
+                  >
+                  <input type="url" class="form-control" id="imagen" required />
                 </div>
-
+                <button type="submit" class="btn btn-primary w-100">
+                  Guardar
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
-    </div>
 
+        <div class="col-md-8" id="seccion-catalogo"></div>
+      </div>
+    </div>
 
     <script src="assets/js/app.js"></script>
     <script
