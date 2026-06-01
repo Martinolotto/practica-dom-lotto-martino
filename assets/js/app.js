@@ -54,3 +54,16 @@ function renderizarProductos(lista) {
 }
 
 renderizarProductos(personajes);
+
+// filtrar
+function filtrarPersonajes() {
+    const textoBusqueda = inputFiltro.value.toLowerCase().trim();
+
+    const personajesFiltrados = personajes.filter(function(personaje) {
+        return personaje.nombre.toLowerCase().includes(textoBusqueda);
+    })
+    renderizarProductos(personajesFiltrados);
+}
+
+btnFiltro.addEventListener('click', filtrarPersonajes);
+
